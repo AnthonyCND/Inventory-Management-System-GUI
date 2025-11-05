@@ -32,7 +32,7 @@ export class SideBar {
     },
   ];
 
-  isSidebarCollapsed = input.required<boolean>();
+  isSidebarCollapsed = input<boolean>();
   sideBarToggle = output<boolean>();
 
   toggleCollapseSidebar(): void {

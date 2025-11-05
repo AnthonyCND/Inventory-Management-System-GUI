@@ -1,1 +1,67 @@
-<p>suppliers works!</p>
+<h2>Suppliers</h2>
+<div class="flex-div">
+  <input type="text" placeholder="Search" />
+  <button type="button" class="btn btn-primary"><i class="fa fa-plus"></i> Add New Supplier</button>
+</div>
+
+<div class="table-container">
+  <table class="table table-hover">
+    <thead>
+      <tr>
+        <th scope="col">ID</th>
+        <th scope="col">Name</th>
+        <th scope="col">Address</th>
+        <th scope="col">Contact Person</th>
+        <th scope="col">Contact Email</th>
+        <th scope="col">Contact Number</th>
+        <th scope="col">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (supplier of activeSuppliers$ | async; track supplier.id) {
+      <tr>
+        <th scope="row">{{ supplier.id }}</th>
+        <td>{{ supplier.name }}</td>
+        <td>{{ supplier.address }}</td>
+        <td>{{ supplier.contactPerson }}</td>
+        <td>{{ supplier.contactPerson }}</td>
+        <td>{{ supplier.contactNumber }}</td>
+        <td>
+          <button class="icons"><i class="fa fa-pencil"></i></button>
+          <button class="icons"><i class="fa fa-trash"></i></button>
+        </td>
+      </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+<div class="pagination-container">
+  <div class="pagination-info">
+    <label for="itemsPerPage">Items per page:</label>
+    <select id="itemsPerPage" [(ngModel)]="itemsPerPage" (change)="onItemsPerPageChange()">
+      @for (n of [5, 10]; track $index) {
+      <option [value]="n">{{ n }}</option>
+      }
+    </select>
+    <span>Showing {{ startItem() }} - {{ endItem() }} of {{ totalItems() }}</span>
+  </div>
+
+  <nav aria-label="Page navigation">
+    <ul class="pagination">
+      <li class="page-item" [class.disabled]="currentPage() === 1">
+        <button class="page-link" (click)="goToPage(currentPage() - 1)">Previous</button>
+      </li>
+
+      @for (page of visiblePages(); track $index) {
+      <li class="page-item" [class.active]="page === currentPage()">
+        <button class="page-link" (click)="goToPage(page)">{{ page }}</button>
+      </li>
+      }
+
+      <li class="page-item" [class.disabled]="currentPage === totalPages">
+        <button class="page-link" (click)="goToPage(currentPage() + 1)">Next</button>
+      </li>
+    </ul>
+  </nav>
+</div>

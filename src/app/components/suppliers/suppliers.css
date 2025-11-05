@@ -1,0 +1,99 @@
+.flex-div {
+  margin-bottom: 20px;
+  justify-content: space-between;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.flex-div input {
+  padding: 8px 14px;
+  border: 1px solid #c8cfd8;
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.flex-div .btn {
+  background-color: #012a5b;
+  border-color: #012a5b;
+}
+
+.flex-div .btn:hover {
+  background: #144886;
+}
+
+.table-container {
+  overflow-x: auto;
+  width: 100%;
+}
+
+.table-container table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: collapse;
+}
+
+.flex-div-right {
+  display: flex;
+  justify-content: flex-end;
+}
+.icons {
+  color: #012a5b;
+  border: 1px solid transparent;
+  background: none;
+  cursor: pointer;
+  padding: 2px;
+}
+
+.icons:hover {
+  background: #e7eef6;
+  border: 1px solid #c8cfd8;
+  border-radius: 4px;
+}
+h2 {
+  margin-bottom: 20px;
+}
+
+.pagination-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: start;
+  margin-top: 10px;
+  gap: 10px;
+}
+
+.pagination-info {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 14px;
+}
+
+.pagination select {
+  border-radius: 6px;
+  padding: 4px 8px;
+  border: 1px solid #c8cfd8;
+  cursor: pointer;
+}
+
+.pagination .page-item .page-link {
+  border-radius: 4px;
+  padding: 4px 10px;
+  margin: 0 2px;
+  border: 1px solid #c8cfd8;
+  background-color: #fff;
+  color: #012a5b;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.pagination .page-item.active .page-link {
+  background-color: #012a5b;
+  color: #fff;
+  border-color: #012a5b;
+}
+
+.pagination .page-item.disabled .page-link {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
