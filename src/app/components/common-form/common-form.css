@@ -1,0 +1,37 @@
+form {
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+}
+
+form p {
+  font-size: 14px;
+  color: #e23131;
+}
+
+label {
+  font-size: 14px;
+  margin-bottom: 2px;
+  color: #333;
+}
+
+input {
+  padding: 5px;
+  border: 1px solid #c9c9c9;
+  border-radius: 6px;
+  width: 100%;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+input:focus {
+  outline: none;
+  border-color: #0066ff;
+}
+
+.btn {
+  font-size: 14px;
+  padding: 5px 10px;
+  margin-top: 5px;
+  margin-right: 5px;
+}

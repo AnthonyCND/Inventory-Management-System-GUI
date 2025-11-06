@@ -1,1 +1,12 @@
-<p>common-form works!</p>
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  @for (field of fields(); track $index) {
+  <label for="{{ field.key }}">{{ field.label }}:</label>
+  <input id="{{ field.key }}" type="text" formControlName="{{ field.key }}" />
+  @if (form.get(field.key)?.invalid && form.get(field.key)?.touched) {
+  <p>This field is required</p>
+  }}
+  <span
+    ><button class="btn btn-primary" type="submit">Submit</button>
+    <button class="btn btn-secondary" (click)="cancelAction()">Cancel</button></span
+  >
+</form>

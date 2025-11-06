@@ -1,11 +1,13 @@
 import { AsyncPipe } from '@angular/common';
 import { Component, computed, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { map, of } from 'rxjs';
+import { CommonFormComponent } from '../common-form/common-form';
 
 @Component({
   selector: 'app-suppliers',
-  imports: [AsyncPipe, FormsModule],
+  standalone: true,
+  imports: [AsyncPipe, FormsModule, ReactiveFormsModule, CommonFormComponent],
   templateUrl: './suppliers.html',
   styleUrl: './suppliers.css',
 })
@@ -13,6 +15,7 @@ export class Suppliers {
   itemsPerPage = signal(10);
   currentPage = signal(1);
   totalItems = signal(125);
+  modalVisible = signal(false);
   suppliers = [
     {
       id: 1,
@@ -60,6 +63,16 @@ export class Suppliers {
       isActive: false,
     },
   ];
+
+  supplierFields = [
+    { key: 'name', label: 'Supplier Name', required: true },
+    { key: 'description', label: 'Description' },
+    { key: 'address', label: 'Address', required: true },
+    { key: 'contactPerson', label: 'Contact Person', required: true },
+    { key: 'contactNumber', label: 'Contact Number', required: true },
+    { key: 'email', label: 'Email' },
+  ];
+
   suppliers$ = of(this.suppliers);
   activeSuppliers$ = this.suppliers$.pipe(
     map((suppliers) => suppliers.filter((s) => s.isActive == true))
@@ -105,5 +118,12 @@ export class Suppliers {
   onItemsPerPageChange() {
     this.currentPage.set(1);
     // Reload table data with new items per page
+  }
+
+  showModal() {
+    this.modalVisible.set(true);
+  }
+  closeModal() {
+    this.modalVisible.set(false);
   }
 }
